@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>お客様の声（デモ）</title>
+<style>
+body{margin:0;background:#f5f5f5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#333}
+.container{max-width:480px;margin:auto;padding:16px}
+.header{font-size:24px;font-weight:bold}
+.info{margin:12px 0;background:#eef7ff;border-left:4px solid #2196F3;padding:12px;border-radius:8px;line-height:1.6}
+.demo{background:#fff8e5;border:1px solid #f0c44c;padding:10px;border-radius:8px;font-size:13px;color:#7a5600}
+.card{background:#fff;margin-top:15px;border-radius:12px;padding:15px;box-shadow:0 2px 8px rgba(0,0,0,.08);opacity:0;transform:translateY(15px);transition:.5s}
+.card.show{opacity:1;transform:translateY(0)}
+.name{font-weight:bold}.type{font-size:12px;color:#888;margin-left:6px}.star{color:#f7b500;font-size:18px;margin:6px 0}.title{font-weight:bold;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">お客様の声</div>
+<div class="info">
+投稿時に<strong>「本名」または「ニックネーム」</strong>をお選びいただけます。<br>
+お客様のご希望に合わせて表示方法をご選択いただけます。
+</div>
+<div class="demo">※以下は表示イメージ（デモ）です。実際の口コミではありません。</div>
+<div id="reviews"></div>
+</div>
+<script>
+const reviews=[
+{name:"佐藤 一郎（サンプル）",type:"本名表示",star:"★★★★★",title:"丁寧に対応していただきました",text:"工事前の説明が分かりやすく安心できました。"},
+{name:"W杯熱狂中",type:"ニックネーム",star:"★★★★★",title:"仕上がりに大満足",text:"職人さんも礼儀正しく、またお願いしたいです。"},
+{name:"鈴木 花子（サンプル）",type:"本名表示",star:"★★★★★",title:"安心して任せられました",text:"追加費用の説明も丁寧で納得できました。"},
+{name:"リフォーム好き",type:"ニックネーム",star:"★★★★★",title:"予想以上の仕上がり",text:"細かな要望まで対応していただき感謝しています。"}
+];
+let i=0;
+function addReview(){
+ if(i>=reviews.length)return;
+ const r=reviews[i];
+ const c=document.createElement('div');
+ c.className='card';
+ c.innerHTML=`<div class="name">${r.name}<span class="type">(${r.type})</span></div><div class="star">${r.star}</div><div class="title">${r.title}</div><div>${r.text}</div>`;
+ document.getElementById('reviews').prepend(c);
+ setTimeout(()=>c.classList.add('show'),100);
+ i++;
+}
+addReview();
+setInterval(addReview,3000);
+</script>
+</body>
+</html>
